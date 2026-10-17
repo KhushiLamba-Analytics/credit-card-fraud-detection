@@ -159,6 +159,34 @@ The `reports/` directory contains generated analysis and evaluation outputs:
 - `smote_tuned_confusion_matrix.png` — SMOTE model confusion matrix.
 - Corresponding confusion-matrix CSV files — numerical evaluation results.
 
+## 📸 Project Screenshots
+
+### 1. Class Distribution
+Shows the imbalance between legitimate and fraudulent transactions.
+
+![Class Distribution](screenshots/class_distribution.png)
+
+### 2. Transaction Amount Analysis
+Compares transaction amounts for legitimate and fraudulent transactions.
+
+![Amount by Class](screenshots/amount_by_class.png)
+
+### 3. Model Performance Comparison
+Compares the performance of the evaluated machine learning models.
+
+![Model Comparison](screenshots/model_comparison.png)
+
+### 4. Baseline Model Confusion Matrix
+Displays correct and incorrect predictions from the tuned baseline model.
+
+![Baseline Confusion Matrix](screenshots/baseline_tuned_confusion_matrix.png)
+
+### 5. SMOTE Model Confusion Matrix
+Displays predictions from the tuned model trained using SMOTE.
+
+![SMOTE Confusion Matrix](screenshots/smote_tuned_confusion_matrix.png)
+
+
 ## Run Locally
 
 ### 1. Clone the repository
