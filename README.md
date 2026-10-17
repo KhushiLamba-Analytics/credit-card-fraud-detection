@@ -76,36 +76,61 @@ credit-card-fraud-detection/
 
 SMOTE is applied only within the training pipeline to prevent synthetic samples from leaking into validation or test data.
 
+## Threshold-Tuned Model Comparison
+
+Both models were trained and evaluated using the same stratified train, validation, and test split. Each model's threshold was selected using validation data, targeting a minimum recall of 80% while maximizing precision.
+
+| Model | Threshold | Test Precision | Test Recall | Test F1-Score |
+|---|---:|---:|---:|---:|
+| Baseline Logistic Regression | 0.06 | 0.7059 | 0.7347 | 0.7200 |
+| SMOTE + Logistic Regression | 0.99 | 0.5639 | 0.7653 | 0.6494 |
+
+The baseline model achieved better test precision and F1-score, while the SMOTE model achieved slightly higher test recall. The baseline is the preferred model for this experiment when balancing precision and recall.
+
+Threshold selection used validation data only. Test metrics were calculated on a separate held-out test set. The results are specific to this dataset and split and should not be interpreted as a guarantee of future performance.
+
 ## Final Model Results
 
-Model: Logistic Regression with StandardScaler and SMOTE, evaluated using a validation-selected threshold of 0.99.
+The preferred model for this experiment is **Baseline Logistic Regression with StandardScaler and a validation-selected classification threshold of 0.06**.
+
+The threshold was selected to maximize precision while maintaining a minimum validation recall of 80%.
 
 | Metric | Test Result |
 |---|---:|
-| Fraud precision | 0.56 |
-| Fraud recall | 0.77 |
-| Fraud F1-score | 0.65 |
+| Fraud precision | 0.7059 |
+| Fraud recall | 0.7347 |
+| Fraud F1-score | 0.7200 |
+| Average Precision (AP) | 0.7076 |
 | Test transactions | 56,962 |
 | Actual fraud cases in test set | 98 |
-
-The metrics are rounded to two decimal places. The displayed accuracy is also rounded and should not be used alone to assess performance.
+| True positives | 72 |
+| False positives | 30 |
+| False negatives | 26 |
+| True negatives | 56,834 |
 
 ### Interpretation
 
-- **Precision:** Approximately 56% of transactions flagged as fraudulent were actually fraudulent.
-- **Recall:** Approximately 77% of actual fraud cases were detected.
-- **F1-score:** Summarizes the balance between precision and recall.
+- **Precision:** Approximately 70.59% of transactions flagged as fraudulent were actually fraudulent.
+- **Recall:** The model detected approximately 73.47% of the actual fraud cases in the test set.
+- **F1-score:** The harmonic mean of precision and recall was approximately 72%.
+- **Threshold:** A threshold of 0.06 was selected using validation data, not the test set.
 
-The threshold was selected on validation data, and its recall was slightly lower on the test set. This illustrates why a model must be evaluated on data that was not used to select its threshold.
+The baseline model achieved higher precision and F1-score than the threshold-tuned SMOTE model in this experiment. SMOTE detected more fraud cases but also produced more false positives.
+
+These results are specific to the selected dataset and train-validation-test split; they do not guarantee performance on future transactions.
 
 ## Visualizations
 
-The `reports/` directory contains the generated analysis and evaluation charts.
+The `reports/` directory contains the generated analysis and evaluation outputs.
 
-- `class_distribution.png` — shows the imbalance between legitimate and fraudulent transactions.
-- `amount_by_class.png` — compares transaction amounts by class.
-- `tuned_confusion_matrix.png` — summarizes correct and incorrect predictions.
-- `precision_recall_curve.png` — illustrates the precision-recall trade-off.
+- `class_distribution.png` — class imbalance visualization.
+- `amount_by_class.png` — transaction amount comparison by class.
+- `model_comparison.png` — comparison of model precision, recall, and F1-score.
+- `baseline_tuned_confusion_matrix.png` — baseline model's confusion matrix.
+- `smote_tuned_confusion_matrix.png` — SMOTE model's confusion matrix.
+- `model_comparison.csv` — model comparison metrics.
+- `threshold_comparison.csv` — threshold-tuned model comparison metrics.
+
 
 ## Run Locally
 
@@ -144,6 +169,12 @@ python src/train_model.py
 python src/smote_model.py
 python src/tune_threshold.py
 python src/evaluate_model.py
+python src/compare_models.py
+python src/plot_model_comparison.py
+python src/compare_thresholds.py
+python src/evaluate_baseline.py
+python src/evaluate_smote.py
+
 ```
 
 Run each script from the project root directory.
